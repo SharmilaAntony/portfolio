@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sharmila | AI Engineer & ML Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --bg:#fdf6ec;
+  --bg2:#f5e9d5;
+  --gold:#a07820;
+  --gold2:#c9a84c;
+  --dark:#1e1206;
+  --brown:#5c3d0e;
+  --text:#3a2a10;
+  --muted:#7a5c2e;
+  --card:rgba(255,255,255,0.68);
+  --border:rgba(160,120,32,0.18);
+  --shadow:rgba(160,120,32,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:4px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 72px;
+  background:rgba(253,246,236,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 28px var(--shadow);}
+.logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:800;color:var(--gold);letter-spacing:.3px;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--dark);font-weight:500;font-size:.9rem;position:relative;transition:color .25s;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);border-radius:2px;transition:width .25s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:var(--brown)!important;color:#fff!important;padding:9px 24px;border-radius:50px;font-weight:600!important;}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{background:var(--gold)!important;transform:translateY(-2px);box-shadow:0 6px 18px var(--shadow);}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:100px 72px 60px;
+  background:linear-gradient(135deg,#fdf6ec 55%,#edd9b0 100%);
+  gap:50px;
+}
+
+/* LEFT — profile */
+.hero-left{
+  flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;
+  gap:16px;
+}
+.blob-wrap{
+  position:relative;
+  width:340px;height:360px;
+  display:flex;align-items:center;justify-content:center;
+}
+.blob-shape{
+  position:absolute;inset:0;
+  background:linear-gradient(145deg,#e2c98a66,#c9a84c44);
+  border-radius:62% 38% 56% 44%/48% 58% 42% 52%;
+  animation:morph 9s ease-in-out infinite;
+}
+@keyframes morph{
+  0%,100%{border-radius:62% 38% 56% 44%/48% 58% 42% 52%;}
+  33%{border-radius:45% 55% 40% 60%/55% 45% 55% 45%;}
+  66%{border-radius:70% 30% 60% 40%/40% 65% 35% 60%;}
+}
+.circle-frame{
+  position:relative;z-index:1;
+  width:300px;height:300px;border-radius:50%;
+  border:4px solid var(--gold2);overflow:hidden;
+  background:linear-gradient(160deg,#e8d4a8,#c9a86a);
+  box-shadow:0 18px 55px rgba(160,120,32,.3);
+  cursor:pointer;transition:box-shadow .3s,transform .3s;
+}
+.circle-frame:hover{box-shadow:0 24px 70px rgba(160,120,32,.42);transform:scale(1.02);}
+.avatar-ph{
+  width:100%;height:100%;
+  display:flex;align-items:flex-end;justify-content:center;
+  background:linear-gradient(180deg,#e0c070 0%,#a07820 100%);
+}
+.avatar-ph i{font-size:12rem;color:rgba(255,255,255,.82);margin-bottom:-14px;}
+#profileImg{display:none;width:100%;height:100%;object-fit:cover;object-position:center top;}
+
+.upload-btn{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.7);border:1px solid var(--border);
+  border-radius:50px;padding:8px 20px;
+  font-size:.78rem;font-weight:600;color:var(--gold);
+  cursor:pointer;transition:all .2s;
+}
+.upload-btn:hover{background:#fff;box-shadow:0 4px 14px var(--shadow);}
+
+/* Social links under photo */
+.photo-socials{display:flex;gap:12px;margin-top:4px;}
+.psoc{
+  width:42px;height:42px;border-radius:50%;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:1rem;text-decoration:none;
+  background:rgba(255,255,255,.6);
+  transition:all .25s;
+}
+.psoc:hover{background:var(--gold);color:#fff;border-color:var(--gold);transform:translateY(-3px);box-shadow:0 6px 16px var(--shadow);}
+.psoc img{width:20px;height:20px;object-fit:contain;border-radius:3px;}
+
+/* RIGHT */
+.hero-right{max-width:570px;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(160,120,32,.1);border:1px solid var(--border);
+  border-radius:50px;padding:5px 16px;
+  font-size:.78rem;font-weight:700;color:var(--gold);
+  margin-bottom:18px;letter-spacing:.3px;
+  animation:fadeDown .6s ease forwards;
+}
+.dot-green{width:8px;height:8px;border-radius:50%;background:#3ab54a;animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #3ab54a66;}50%{box-shadow:0 0 0 6px transparent;}}
+.hero-right h1{
+  font-family:'Playfair Display',serif;
+  font-size:3.2rem;font-weight:800;color:var(--dark);
+  line-height:1.1;margin-bottom:12px;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-right h1 span{color:var(--gold);}
+
+/* Roles row */
+.roles-row{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;
+  animation:fadeUp .7s .2s ease both;
+}
+.role-chip{
+  background:rgba(160,120,32,.1);border:1px solid rgba(160,120,32,.25);
+  border-radius:50px;padding:5px 14px;
+  font-size:.78rem;font-weight:700;color:var(--brown);
+  transition:all .2s;
+}
+.role-chip:hover{background:var(--gold);color:#fff;}
+
+.hero-desc{
+  font-size:.95rem;line-height:1.78;color:var(--muted);
+  margin-bottom:28px;
+  animation:fadeUp .7s .3s ease both;
+}
+.hero-desc strong{color:var(--dark);}
+
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .7s .4s ease both;
+}
+.btn-fill{
+  background:var(--brown);color:#fff;
+  padding:13px 34px;border-radius:50px;
+  font-size:.93rem;font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 8px 22px rgba(92,61,14,.28);
+  transition:all .3s;
+}
+.btn-fill:hover{background:var(--gold);transform:translateY(-3px);box-shadow:0 12px 30px rgba(160,120,32,.32);}
+.btn-ghost{
+  border:2px solid var(--gold);color:var(--gold);
+  padding:12px 28px;border-radius:50px;
+  font-size:.93rem;font-weight:600;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:all .3s;
+}
+.btn-ghost:hover{background:var(--gold);color:#fff;transform:translateY(-3px);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTION BASE ── */
+section{padding:84px 72px;}
+.sec-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;color:var(--dark);margin-bottom:5px;}
+.sec-title span{color:var(--gold);}
+.sec-bar{width:55px;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:4px;margin-bottom:48px;}
+
+/* ── ABOUT ── */
+#about{background:linear-gradient(160deg,#fff9f2,#f5e9d5);}
+.about-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start;}
+.about-text p{font-size:.96rem;line-height:1.88;color:var(--muted);margin-bottom:16px;}
+.about-text p strong{color:var(--dark);}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 0;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 14px;text-align:center;box-shadow:0 4px 16px var(--shadow);transition:transform .25s;}
+.stat-box:hover{transform:translateY(-5px);}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--gold);}
+.stat-lbl{font-size:.75rem;font-weight:600;color:var(--muted);margin-top:3px;}
+.edu-list{display:flex;flex-direction:column;gap:16px;}
+.edu-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold2);border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px var(--shadow);transition:transform .25s;}
+.edu-card:hover{transform:translateX(5px);}
+.edu-card h4{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.edu-card .inst{font-size:.82rem;color:var(--muted);margin-bottom:3px;}
+.edu-card .yr{font-size:.75rem;color:var(--gold2);font-weight:600;}
+.cgpa{display:inline-block;margin-top:7px;background:rgba(160,120,32,.1);border:1px solid var(--border);border-radius:50px;padding:2px 12px;font-size:.78rem;font-weight:700;color:var(--gold);}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg);}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:0 4px 20px var(--shadow);transition:all .3s;}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 14px 38px rgba(160,120,32,.17);}
+.skill-card .sicon{font-size:1.7rem;margin-bottom:12px;}
+.skill-card h3{font-size:.88rem;font-weight:700;color:var(--gold);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{background:rgba(160,120,32,.09);color:var(--brown);font-size:.78rem;font-weight:600;padding:4px 13px;border-radius:50px;border:1px solid rgba(160,120,32,.17);transition:all .2s;cursor:default;}
+.tag:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+/* ── EXPERIENCE ── */
+#experience{background:linear-gradient(160deg,#fff9f2,#f5e9d5);}
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:0 5px 22px var(--shadow);transition:all .3s;position:relative;overflow:hidden;}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.exp-card:hover{transform:translateY(-7px);box-shadow:0 18px 44px rgba(160,120,32,.2);}
+.exp-logo-box{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;margin-bottom:14px;box-shadow:0 4px 12px rgba(160,120,32,.28);}
+.exp-company{font-size:1.05rem;font-weight:800;color:var(--gold);margin-bottom:2px;}
+.exp-role{font-size:.86rem;font-weight:600;color:var(--dark);margin-bottom:5px;}
+.exp-period{font-size:.75rem;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.exp-card ul{list-style:none;padding:0;}
+.exp-card ul li{font-size:.85rem;color:var(--muted);padding:5px 0 5px 18px;position:relative;line-height:1.55;}
+.exp-card ul li::before{content:'▸';position:absolute;left:0;color:var(--gold2);}
+.exp-tag{display:inline-block;margin-top:12px;background:rgba(160,120,32,.08);border:1px solid var(--border);border-radius:50px;padding:3px 13px;font-size:.73rem;font-weight:700;color:var(--gold);}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg);}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 5px 22px var(--shadow);transition:all .3s;}
+.proj-card:hover{transform:translateY(-7px);box-shadow:0 18px 44px rgba(160,120,32,.2);}
+.proj-head{
+  background:linear-gradient(135deg,var(--brown),var(--gold));
+  padding:24px 26px;display:flex;align-items:center;gap:14px;
+}
+.proj-icon{font-size:1.8rem;}
+.proj-head-text h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:2px;}
+.proj-head-text span{font-size:.75rem;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:4px;}
+.proj-body{padding:22px 26px;}
+.proj-body ul{list-style:none;padding:0;}
+.proj-body ul li{font-size:.85rem;color:var(--muted);padding:6px 0 6px 18px;position:relative;line-height:1.55;border-bottom:1px dashed rgba(160,120,32,.1);}
+.proj-body ul li:last-child{border-bottom:none;}
+.proj-body ul li::before{content:'▸';position:absolute;left:0;color:var(--gold2);}
+.proj-badge{display:inline-flex;align-items:center;gap:5px;margin-top:14px;background:rgba(160,120,32,.08);border:1px solid var(--border);border-radius:50px;padding:5px 14px;font-size:.75rem;font-weight:700;color:var(--gold);}
+.proj-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;margin-left:8px;background:var(--brown);color:#fff;padding:5px 16px;border-radius:50px;font-size:.75rem;font-weight:700;text-decoration:none;transition:all .2s;}
+.proj-link:hover{background:var(--gold);transform:translateY(-2px);}
+
+/* ── COURSEWORK ── */
+#coursework{background:linear-gradient(160deg,#fff9f2,#f5e9d5);}
+.course-wrap{display:flex;flex-wrap:wrap;gap:12px;}
+.course-chip{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:11px 20px;font-size:.85rem;font-weight:600;color:var(--brown);box-shadow:0 3px 10px var(--shadow);transition:all .25s;}
+.course-chip:hover{background:var(--gold);color:#fff;transform:translateY(-2px);}
+.course-chip i{color:var(--gold2);font-size:.9rem;}
+.course-chip:hover i{color:rgba(255,255,255,.85);}
+
+/* ── CERTIFICATIONS ── */
+#certifications{background:var(--bg);}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.cert-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;box-shadow:0 5px 20px var(--shadow);transition:all .3s;
+}
+.cert-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(160,120,32,.18);}
+.cert-top{padding:28px 24px 20px;text-align:center;}
+.cert-emoji{font-size:2.6rem;margin-bottom:12px;}
+.cert-card h4{font-size:.9rem;font-weight:700;color:var(--dark);line-height:1.45;margin-bottom:6px;}
+.cert-issuer{font-size:.78rem;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.cert-date{font-size:.73rem;color:var(--muted);}
+.cert-bottom{
+  padding:12px 24px;
+  background:linear-gradient(90deg,rgba(160,120,32,.08),rgba(201,168,76,.08));
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:.75rem;font-weight:600;color:var(--gold);
+}
+
+/* ── CONTACT ── */
+#contact{background:linear-gradient(160deg,#fff9f2,#f5e9d5);}
+.contact-wrap{max-width:700px;margin:0 auto;text-align:center;}
+.contact-intro{font-size:.96rem;color:var(--muted);line-height:1.8;margin-bottom:40px;}
+.contact-intro strong{color:var(--dark);}
+.con-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:38px;}
+.con-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 18px;text-align:center;box-shadow:0 4px 18px var(--shadow);transition:all .3s;}
+.con-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(160,120,32,.18);}
+.con-ico{width:50px;height:50px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;box-shadow:0 4px 12px rgba(160,120,32,.28);}
+.con-lbl{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.con-card a,.con-card p{font-size:.83rem;color:var(--dark);text-decoration:none;font-weight:600;word-break:break-all;}
+.con-card a:hover{color:var(--gold);}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--brown),var(--gold));color:#fff;padding:14px 40px;border-radius:50px;font-size:.95rem;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(92,61,14,.28);transition:all .3s;}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(92,61,14,.36);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.45);text-align:center;padding:28px 72px;font-size:.82rem;}
+footer strong{color:var(--gold2);}
+footer a{color:var(--gold2);text-decoration:none;}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-socials{display:flex;gap:10px;}
+.fsoc{width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;color:var(--gold2);font-size:.9rem;text-decoration:none;transition:all .2s;}
+.fsoc:hover{background:var(--gold2);color:var(--dark);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:14px 20px;}
+  #home{flex-direction:column;padding:96px 20px 48px;text-align:center;gap:36px;}
+  .hero-right h1{font-size:2.2rem;}
+  .roles-row,.hero-btns{justify-content:center;}
+  .photo-socials{justify-content:center;}
+  section{padding:60px 20px;}
+  .about-wrap,.exp-grid,.proj-grid,.cert-grid,.con-cards,.skills-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:repeat(3,1fr);}
+  .footer-inner{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <div class="logo">Sharmila</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+
+  <!-- LEFT: Profile Photo -->
+  <div class="hero-left">
+    <div class="blob-wrap">
+      <div class="blob-shape"></div>
+      <div class="circle-frame" id="circleFrame" onclick="document.getElementById('photoInput').click()" title="Click to upload your photo">
+        <div class="avatar-ph" id="avatarPh">
+          <i class="fas fa-user"></i>
+        </div>
+        <img id="profileImg" alt="Sharmila"/>
+      </div>
+    </div>
+
+    <!-- Social icons under photo -->
+    <div class="photo-socials">
+      <a class="psoc" href="https://github.com/SharmilaAntony" target="_blank" title="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a class="psoc" href="https://www.linkedin.com/in/sharmila0014/" target="_blank" title="LinkedIn">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+      <a class="psoc" href="https://mail.google.com/mail/?view=cm&to=sharmilaantony0014@gmail.com" target="_blank" title="Gmail">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <a class="psoc" href="tel:+918610550690" title="Phone">
+        <i class="fas fa-phone"></i>
+      </a>
+    </div>
+
+    <div class="upload-btn" onclick="document.getElementById('photoInput').click()">
+      <i class="fas fa-camera"></i> Add Your Photo
+    </div>
+    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadPhoto(event)"/>
+  </div>
+
+  <!-- RIGHT: Text -->
+  <div class="hero-right">
+    <div class="hero-tag">
+      <span class="dot-green"></span> Open to Opportunities
+    </div>
+
+    <h1>Hi, I'm <span>Sharmila</span></h1>
+
+    <!-- Role chips -->
+    <div class="roles-row">
+      <span class="role-chip">🤖 AI Developer</span>
+      <span class="role-chip">📊 ML Developer</span>
+    </div>
+
+    <p class="hero-desc">
+      <strong>AI & ML Developer</strong> with a <strong>B.Sc in Computer Science – Artificial Intelligence</strong> from Bharathiar University. Skilled in computer vision, NLP, and predictive modelling — with hands-on internship experience deploying 5+ AI models, achieving up to <strong>92% accuracy</strong> in real-world applications.
+    </p>
+
+    <div class="hero-btns">
+      <a href="SHARMILA_RESUME.pdf" target="_blank" download="Sharmila_Resume.pdf" class="btn-fill"><i class="fas fa-download"></i> Download CV</a>
+      <a href="#projects" class="btn-ghost"><i class="fas fa-eye"></i> View Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <p class="sec-eyebrow">Who I Am</p>
+  <h2 class="sec-title">About <span>Me</span></h2>
+  <div class="sec-bar"></div>
+
+  <div class="about-wrap">
+    <div class="about-text">
+      <p>
+        I'm <strong>Sharmila</strong>, an AI & ML Developer passionate about building intelligent systems that solve real-world problems. I graduated with a <strong>B.Sc in Computer Science – Artificial Intelligence</strong> from Sri GVG Visalakshi College for Women, Bharathiar University (CGPA: 7.5).
+      </p>
+      <p>
+        Skilled in <strong>Computer Vision, NLP, and Deep Learning</strong>, with hands-on experience building and deploying production-ready AI models using <strong>Python, TensorFlow, and OpenCV</strong>.
+      </p>
+      <p>
+        Completed internships at <strong>Adroit Technologies (IBM)</strong>, where I engineered an educational chatbot reducing manual support by 95%, and at <strong>Marcello Technologies</strong>, where I deployed 5+ AI/ML models and improved system efficiency across real-world applications.
+      </p>
+      <p>
+        Currently seeking roles in <strong>AI Engineering, ML Development, and Software Development</strong> where I can apply my skills and contribute from day one.
+      </p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num">2+</div><div class="stat-lbl">Internships</div></div>
+        <div class="stat-box"><div class="stat-num">5+</div><div class="stat-lbl">Models Built</div></div>
+        <div class="stat-box"><div class="stat-num">92%</div><div class="stat-lbl">Peak Accuracy</div></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="sec-eyebrow" style="margin-bottom:18px;">Education</p>
+      <div class="edu-list">
+        <div class="edu-card">
+          <h4>B.Sc Computer Science – Artificial Intelligence</h4>
+          <div class="inst">Sri GVG Visalakshi College for Women, Bharathiar University</div>
+          <div class="yr"><i class="fas fa-calendar-alt"></i> Aug 2021 – May 2024 · Udumalpet, Tiruppur</div>
+          <span class="cgpa">🎓 CGPA: 7.5</span>
+        </div>
+        <div class="edu-card">
+          <h4>HSC – Higher Secondary Certificate</h4>
+          <div class="inst">Bharathiar Higher Secondary School</div>
+          <div class="yr"><i class="fas fa-calendar-alt"></i> Jun 2020 – May 2021 · Udumalpet, Tiruppur</div>
+        </div>
+        <div class="edu-card">
+          <h4>SSLC – Secondary School Leaving Certificate</h4>
+          <div class="inst">Bharathiar Higher Secondary School</div>
+          <div class="yr"><i class="fas fa-calendar-alt"></i> Jun 2018 – May 2019 · Udumalpet, Tiruppur</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+  <p class="sec-eyebrow">Technical Expertise</p>
+  <h2 class="sec-title">My <span>Skills</span></h2>
+  <div class="sec-bar"></div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="sicon">💻</div><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span></div></div>
+    <div class="skill-card"><div class="sicon">🧠</div><h3>AI / ML</h3><div class="tags"><span class="tag">TensorFlow</span><span class="tag">OpenCV</span><span class="tag">NLTK</span><span class="tag">ChatterBot</span><span class="tag">Pandas</span></div></div>
+    <div class="skill-card"><div class="sicon">🗄️</div><h3>Databases</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">MongoDB</span></div></div>
+    <div class="skill-card"><div class="sicon">📊</div><h3>Data & Vision</h3><div class="tags"><span class="tag">Computer Vision</span><span class="tag">NLP</span><span class="tag">Data Analysis</span><span class="tag">Visualization</span></div></div>
+    <div class="skill-card"><div class="sicon">☁️</div><h3>Platforms</h3><div class="tags"><span class="tag">IBM Watson</span><span class="tag">Microsoft Azure</span><span class="tag">Django</span></div></div>
+    <div class="skill-card"><div class="sicon">⚙️</div><h3>Methods</h3><div class="tags"><span class="tag">Clean Coding</span><span class="tag">DevOps</span><span class="tag">Design Thinking</span><span class="tag">Robotics</span></div></div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <p class="sec-eyebrow">Where I Worked</p>
+  <h2 class="sec-title">Work <span>Experience</span></h2>
+  <div class="sec-bar"></div>
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div class="exp-logo-box"><i class="fab fa-ibm"></i></div>
+      <div class="exp-company">Adroit Technologies (IBM)</div>
+      <div class="exp-role">AI Development Intern – Chatbots & Portfolio</div>
+      <div class="exp-period"><i class="fas fa-calendar-alt"></i> July 2022 – April 2023 &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> Coimbatore</div>
+      <ul>
+        <li>Engineered an educational chatbot using <strong>Django, Python & IBM Watson Assistant</strong> with smart context flows</li>
+        <li>Reduced manual support by <strong>95%</strong> through AI-driven conversation automation</li>
+        <li>Deployed a responsive portfolio website using HTML/CSS/JS — boosted visitor engagement by <strong>75%</strong></li>
+      </ul>
+      
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-logo-box"><i class="fas fa-robot"></i></div>
+      <div class="exp-company">Marcello Technologies</div>
+      <div class="exp-role">AI Intern</div>
+      <div class="exp-period"><i class="fas fa-calendar-alt"></i> June 2023 – December 2023 &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> Trichy</div>
+      <ul>
+        <li>Analyzed and enhanced a real-time <strong>object detection system</strong> using Python & OpenCV — improved frame processing speed by <strong>60%</strong></li>
+        <li>Implemented a <strong>salary prediction model</strong> using regression — <strong>92% accuracy</strong> across 100+ job profiles</li>
+        <li>Deployed <strong>5+ AI/ML models</strong> in production settings, reducing integration time by <strong>30%</strong></li>
+      </ul>
+      
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <p class="sec-eyebrow">What I Built</p>
+  <h2 class="sec-title">My <span>Projects</span></h2>
+  <div class="sec-bar"></div>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-icon">🔍</div>
+        <div class="proj-head-text">
+          <h3>Fake Logo Detection System</h3>
+          <span><i class="fas fa-calendar-alt"></i> November 2023 – January 2024</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <ul>
+          <li>Real-time fake logo detection using <strong>Python, OpenCV & TensorFlow</strong> to protect brand security</li>
+          <li>Achieved <strong>90%+ accuracy</strong> detecting counterfeit logos from images and live video feeds</li>
+          <li>Integrated image upload & live camera feed — reduced fraud detection time by <strong>70%</strong></li>
+          <li>Applied deep learning & computer vision techniques for intelligent brand protection</li>
+        </ul>
+        <div class="proj-badge"><i class="fas fa-trophy"></i> 90%+ Accuracy &nbsp;·&nbsp; 70% Faster Detection</div>
+        <a href="https://github.com/SharmilaAntony/fake-logo-detection" target="_blank" class="proj-link"><i class="fab fa-github"></i> View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-icon">🤖</div>
+        <div class="proj-head-text">
+          <h3>Customer Support Chatbot</h3>
+          <span><i class="fas fa-calendar-alt"></i> June 2023 – September 2023</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <ul>
+          <li>Built an AI-powered chatbot using <strong>Python, NLTK & ChatterBot</strong> — reduced manual queries by <strong>60%</strong></li>
+          <li>Optimized intent classification with <strong>TensorFlow</strong> — <strong>85%+ accuracy</strong> across 50+ query types</li>
+          <li>Automated FAQ responses with NLP and behavior-driven logic for real-time resolution</li>
+          <li>Improved customer response time significantly with intelligent routing</li>
+        </ul>
+        <div class="proj-badge"><i class="fas fa-trophy"></i> 85%+ Accuracy &nbsp;·&nbsp; 60% Less Manual Work</div>
+        <a href="https://github.com/SharmilaAntony/customer-support-chatbot" target="_blank" class="proj-link"><i class="fab fa-github"></i> View on GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ COURSEWORK ═══ -->
+<section id="coursework">
+  <p class="sec-eyebrow">Academic Focus</p>
+  <h2 class="sec-title">Relevant <span>Coursework</span></h2>
+  <div class="sec-bar"></div>
+  <div class="course-wrap">
+    <div class="course-chip"><i class="fas fa-brain"></i> Artificial Intelligence</div>
+    <div class="course-chip"><i class="fas fa-robot"></i> Robotics & Automation</div>
+    <div class="course-chip"><i class="fas fa-eye"></i> Computer Vision</div>
+    <div class="course-chip"><i class="fas fa-chart-line"></i> Machine Learning</div>
+    <div class="course-chip"><i class="fas fa-network-wired"></i> Deep Learning</div>
+    <div class="course-chip"><i class="fas fa-comment-dots"></i> Natural Language Processing</div>
+    <div class="course-chip"><i class="fas fa-cloud"></i> Cloud Computing</div>
+    <div class="course-chip"><i class="fas fa-code-branch"></i> DevOps</div>
+    <div class="course-chip"><i class="fas fa-lightbulb"></i> Design Thinking</div>
+    <div class="course-chip"><i class="fas fa-code"></i> Clean Coding</div>
+  </div>
+</section>
+
+<!-- ═══ CERTIFICATIONS ═══ -->
+<section id="certifications">
+  <p class="sec-eyebrow">Credentials</p>
+  <h2 class="sec-title">My <span>Certifications</span></h2>
+  <div class="sec-bar"></div>
+  <div class="cert-grid">
+
+    <div class="cert-card">
+      <div class="cert-top">
+        <div class="cert-emoji">🏅</div>
+        <h4>IBM Skill Build Hack Challenge</h4>
+        <div class="cert-issuer">IBM</div>
+        <div class="cert-date">January 2023 – March 2023</div>
+      </div>
+      <div class="cert-bottom"><i class="fas fa-certificate"></i> Participation Certificate</div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-top">
+        <div class="cert-emoji">☁️</div>
+        <h4>Azure Data Fundamentals – Non-Relational Data in Azure</h4>
+        <div class="cert-issuer">Microsoft</div>
+        <div class="cert-date">August 2022 – September 2022</div>
+      </div>
+      <div class="cert-bottom"><i class="fab fa-microsoft"></i> Microsoft Certified</div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-top">
+        <div class="cert-emoji">🌐</div>
+        <h4>Azure Fundamentals – Describe Cloud Concepts</h4>
+        <div class="cert-issuer">Microsoft</div>
+        <div class="cert-date">August 2022 – September 2022</div>
+      </div>
+      <div class="cert-bottom"><i class="fab fa-microsoft"></i> Microsoft Certified</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <p class="sec-eyebrow">Let's Connect</p>
+  <h2 class="sec-title">Contact <span>Me</span></h2>
+  <div class="sec-bar"></div>
+  <div class="contact-wrap">
+    <p class="contact-intro">
+      I'm actively looking for opportunities in <strong>AI Engineering, ML Development and Software Development</strong>. Recruiters and hiring managers are welcome to connect.
+    </p>
+    <div class="con-cards">
+      <div class="con-card">
+        <div class="con-ico"><i class="fas fa-phone"></i></div>
+        <div class="con-lbl">Phone</div>
+        <a href="tel:+918610550690">+91 8610550690</a>
+      </div>
+      <div class="con-card">
+        <div class="con-ico"><i class="fas fa-envelope"></i></div>
+        <div class="con-lbl">Email</div>
+        <a href="https://mail.google.com/mail/?view=cm&to=sharmilaantony0014@gmail.com" target="_blank">sharmilaantony0014@gmail.com</a>
+      </div>
+      <div class="con-card">
+        <div class="con-ico"><i class="fab fa-linkedin-in"></i></div>
+        <div class="con-lbl">LinkedIn</div>
+        <a href="https://www.linkedin.com/in/sharmila0014/" target="_blank">linkedin.com/in/sharmila0014</a>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a href="https://mail.google.com/mail/?view=cm&to=sharmilaantony0014@gmail.com" target="_blank" class="btn-cta"><i class="fas fa-paper-plane"></i> Send Email</a>
+      <a href="https://www.linkedin.com/in/sharmila0014/" target="_blank" class="btn-cta" style="background:linear-gradient(135deg,#0077b5,#00a0dc);"><i class="fab fa-linkedin-in"></i> Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <p>© <span id="yr"></span> <strong>Sharmila</strong> &nbsp;·&nbsp; AI Engineer & ML Developer &nbsp;·&nbsp; Made with ❤️</p>
+    <div class="footer-socials">
+      <a class="fsoc" href="https://github.com/SharmilaAntony" target="_blank"><i class="fab fa-github"></i></a>
+      <a class="fsoc" href="https://www.linkedin.com/in/sharmila0014/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a class="fsoc" href="https://mail.google.com/mail/?view=cm&to=sharmilaantony0014@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Navbar scroll */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Load saved photo on page load */
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('sharmila_photo');
+  if (saved) {
+    const img = document.getElementById('profileImg');
+    const ph  = document.getElementById('avatarPh');
+    img.src = saved;
+    img.style.display = 'block';
+    ph.style.display  = 'none';
+    const btn = document.querySelector('.upload-btn');
+    if (btn) btn.style.display = 'none';
+  }
+});
+
+/* Photo upload */
+function uploadPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = document.getElementById('profileImg');
+    const ph  = document.getElementById('avatarPh');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    ph.style.display  = 'none';
+    localStorage.setItem('sharmila_photo', ev.target.result);
+    const btn = document.querySelector('.upload-btn');
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> Photo saved!';
+    btn.style.color = '#3a7d3a';
+    setTimeout(() => { btn.style.display = 'none'; }, 2500);
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
